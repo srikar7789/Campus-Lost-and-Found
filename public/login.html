@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Sai University Lost & Found</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-login">
+<nav>
+  <a href="index.html" class="brand">Sai University Lost &amp; Found</a>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">Home</a>
+    <a href="index.html#itemsGrid">Browse Items</a>
+    <a href="login.html">Login / Register</a>
+  </div>
+</nav>
+
+  <main class="container">
+    <form id="authForm" class="form-box">
+      <h2 id="formTitle">Student / Admin Login</h2>
+      <input type="text" id="nameInput" placeholder="Full Name" style="display:none;" />
+      <input type="email" id="emailInput" placeholder="University Email" required />
+      <input type="password" id="passwordInput" placeholder="Password" required />
+      <button type="submit" id="submitBtn">Login</button>
+      <p style="font-size:0.9rem; text-align:center;">
+        <a href="#" id="toggleMode">New user? Create an account</a>
+      </p>
+    </form>
+  </main>
+
+  <script type="module">
+    import { API_BASE, updateNavbar } from './js/api.js';
+    updateNavbar();
+
+    let isRegister = false;
+    const toggleBtn = document.getElementById('toggleMode');
+    const nameInput = document.getElementById('nameInput');
+    const formTitle = document.getElementById('formTitle');
+    const submitBtn = document.getElementById('submitBtn');
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      isRegister = !isRegister;
+      nameInput.style.display = isRegister ? 'block' : 'none';
+      nameInput.required = isRegister;
+      formTitle.textContent = isRegister ? 'Create Campus Account' : 'Student / Admin Login';
+      submitBtn.textContent = isRegister ? 'Register' : 'Login';
+      toggleBtn.textContent = isRegister ? 'Already have an account? Login' : 'New user? Create an account';
+    });
+
+    document.getElementById('authForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const endpoint = isRegister ? '/auth/register' : '/auth/login';
+      const payload = {
+        name: nameInput.value,
+        email: document.getElementById('emailInput').value,
+        password: document.getElementById('passwordInput').value
+      };
+
+      const res = await fetch(`${API_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (!res.ok) return alert(data.message);
+
+      if (isRegister) {
+        alert('Account created! Please login now.');
+        toggleBtn.click();
+      } else {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('user', JSON.stringify(data.user));
+        window.location.href = 'dashboard.html';
+      }
+    });
+  </script>
+</body>
+</html>

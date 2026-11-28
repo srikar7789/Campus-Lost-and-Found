@@ -1,0 +1,273 @@
+:root {
+  --primary: #1e3a8a;
+  --secondary: #2563eb;
+  --bg: #f8fafc;
+  --card: rgba(255, 255, 255, 0.78);
+  --text: #0f172a;
+  --border: rgba(255, 255, 255, 0.75);
+  --lost: #dc2626;
+  --found: #16a34a;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.6; min-height: 100vh; position: relative; }
+
+/* GPU-Accelerated Fixed Background Layer (Eliminates Scroll Repaint Lag) */
+body.bg-home::before,
+body.bg-dashboard::before,
+body.bg-login::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+body.bg-home::before {
+  background-image: linear-gradient(rgba(248, 250, 252, 0.48), rgba(248, 250, 252, 0.48)),
+                    url('../images/home-bg.jpg');
+}
+
+body.bg-dashboard::before {
+  background-image: linear-gradient(rgba(248, 250, 252, 0.52), rgba(248, 250, 252, 0.52)),
+                    url('../images/dashboard-bg.jpg');
+}
+
+body.bg-login::before {
+  background-image: linear-gradient(rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.35)),
+                    url('../images/login-bg.jpg');
+}
+
+/* Smooth Top Navigation Bar */
+nav {
+  background: rgba(30, 58, 138, 0.88);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  padding: 0.9rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.16);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav .brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+/* Pill Buttons on the Navigation Bar */
+nav .nav-links a,
+nav .nav-links button {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  width: auto;
+}
+
+nav .nav-links a:hover,
+nav .nav-links button:hover {
+  background: #ffffff;
+  color: #1e3a8a;
+  transform: translateY(-1px);
+}
+
+nav .nav-links a.active {
+  background: #ffffff;
+  color: #1e3a8a;
+}
+
+nav .nav-links button.logout-btn {
+  background: rgba(239, 68, 68, 0.88);
+  border-color: rgba(254, 202, 202, 0.5);
+}
+
+nav .nav-links button.logout-btn:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.container { max-width: 1150px; margin: 2rem auto; padding: 0 1rem; }
+
+/* Lightweight Translucent Glass Containers (Zero Scroll Lag) */
+.filter-bar,
+.search-bar,
+.card,
+.form-box,
+.dashboard-section,
+.auth-box,
+.stat-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.filter-bar {
+  padding: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Fast Semi-Transparent Inputs (No Nested Blur) */
+input, select, textarea {
+  padding: 0.65rem;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(203, 213, 225, 0.9);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #0f172a;
+}
+
+input:focus, select:focus, textarea:focus {
+  background: #ffffff;
+  outline: none;
+  border-color: var(--secondary);
+}
+
+button {
+  padding: 0.65rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: var(--secondary);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.15s ease;
+}
+button:hover { background: var(--primary); }
+button.danger { background: var(--lost); }
+button.danger:hover { background: #b91c1c; }
+button.success { background: var(--found); }
+button.success:hover { background: #15803d; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  contain: content;
+}
+
+.card:hover {
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+}
+.badge.lost { background: var(--lost); }
+.badge.found { background: var(--found); }
+.badge.resolved { background: #64748b; }
+
+.form-box {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  padding: 1.2rem;
+  border-left: 4px solid var(--secondary);
+}
+
+/* Smooth Glass Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 1rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.07);
+}
+th, td {
+  padding: 0.8rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  text-align: left;
+  font-size: 0.9rem;
+}
+th {
+  background: rgba(241, 245, 249, 0.9);
+  font-weight: 700;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 200;
+}
+.modal-content {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.2);
+}
