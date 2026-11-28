@@ -9,7 +9,14 @@ const itemSchema = new mongoose.Schema({
   dateReported: { type: Date, required: true },
   imageUrl: { type: String, default: 'https://placehold.co/400x250?text=No+Image' },
   status: { type: String, enum: ['open', 'claimed', 'resolved'], default: 'open' },
-  postedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true }
+  postedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  contactInfo: {
+  type: String,
+  required: true,
+  trim: true
+}
 }, { timestamps: true });
+
+
 
 module.exports = mongoose.model('Item', itemSchema);
