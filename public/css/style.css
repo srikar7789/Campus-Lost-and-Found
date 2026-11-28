@@ -462,3 +462,73 @@ th {
     grid-template-columns: 1fr;
   }
 }
+
+/* Perfect Viewport-Fit Layout for Home Page (index.html) */
+body.page-home {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-x: hidden;
+}
+
+body.page-home .container {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 1.1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.1rem;
+}
+
+/* Top Hero Card */
+body.page-home .hero,
+body.page-home .hero-box,
+body.page-home .container > section:first-child,
+body.page-home .container > div:first-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 1.5rem 2rem;
+  margin: 0;
+}
+
+/* 3 Feature Boxes Row */
+body.page-home .features,
+body.page-home .grid,
+body.page-home .container > section:last-child,
+body.page-home .container > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.1rem;
+  margin: 0;
+}
+
+body.page-home .card {
+  padding: 1.15rem 1.25rem;
+  justify-content: center;
+}
+
+/* Flush Bottom Footer */
+body.page-home .campus-footer {
+  margin-top: 0;
+  padding: 14px 2rem;
+}
+
+/* Allow normal scrolling only on smaller mobile screens */
+@media (max-width: 768px) {
+  body.page-home {
+    height: auto;
+    min-height: 100vh;
+  }
+  body.page-home .features,
+  body.page-home .grid {
+    grid-template-columns: 1fr;
+  }
+}
