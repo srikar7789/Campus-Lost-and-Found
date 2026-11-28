@@ -3,73 +3,83 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sai University | Campus Lost & Found</title>
-  <link rel="stylesheet" href="css/style.css" />
+  <title>Sai University | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
-<body class="bg-home">
-<nav>
-  <a href="index.html" class="brand">Sai University Lost &amp; Found</a>
-  <div class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="browse.html" class="active">Browse Items</a>
-    <a href="contact.html">Contact</a>
-    <a href="login.html">Login / Register</a>
-  </div>
-</nav>
+<body class="bg-home page-browse">
+
+  <nav>
+    <a href="index.html" class="brand">Sai University Lost &amp; Found</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="browse.html" class="active">Browse Items</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login / Register</a>
+    </div>
+  </nav>
+
   <main class="container">
-    <h2>Campus Lost & Found Listings</h2>
-    <p style="margin-bottom: 1rem; color: #475569;">Search reported items across campus buildings or submit a claim.</p>
+    <!-- Left Vertical Dark-Glass Filter Sidebar -->
+    <aside class="browse-sidebar">
+      <div>
+        <h2>Campus Lost &amp; Found Listings</h2>
+        <p>Search reported items across campus buildings or submit a claim.</p>
+      </div>
 
-    <section class="filter-bar">
-      <input type="text" id="searchInput" placeholder="Search item name or keyword..." />
-      <select id="typeFilter">
-        <option value="">All Types (Lost & Found)</option>
-        <option value="lost">Lost Items</option>
-        <option value="found">Found Items</option>
-      </select>
-      <select id="categoryFilter">
-        <option value="">All Categories</option>
-        <option value="Electronics">Electronics</option>
-        <option value="ID & Cards">ID & Cards</option>
-        <option value="Books & Notes">Books & Notes</option>
-        <option value="Accessories">Accessories</option>
-        <option value="Keys">Keys</option>
-      </select>
-      <select id="locationFilter">
-        <option value="">All Campus Locations</option>
-        <option value="AB1 - Moot Court">AB1 - Moot Court</option>
-        <option value="AB1 - Computer Science Lab">AB1 - Computer Science Lab</option>
-        <option value="AB1 - AI Lab">AB1 - AI Lab</option>
-        <option value="AB1 - 101">AB1 - 101</option>
-        <option value="AB1 - 102">AB1 - 102</option>
-        <option value="AB1 - 103">AB1 - 103</option>
-        <option value="AB1 - 104">AB1 - 104</option>
-        <option value="AB1 - Backside Canteen">AB1 - Backside Canteen</option>
-        <option value="AB1 - Library">AB1 - Library</option>
-        <option value="AB2 - Downstairs Canteen">AB2 - Downstairs Canteen</option>
-        <option value="AB2 - 101">AB2 - 101</option>
-        <option value="AB2 - 201">AB2 - 201</option>
-        <option value="AB2 - 202">AB2 - 202</option>
-        <option value="AB2 - 203">AB2 - 203</option>
-        <option value="AB2 - 204">AB2 - 204</option>
-        <option value="AB2 - 205">AB2 - 205</option>
-        <option value="AB2 - 206">AB2 - 206</option>
-        <option value="AB2 - 207">AB2 - 207</option>
-        <option value="AB2 - Library">AB2 - Library</option>
-        <option value="Badminton Court">Badminton Court</option>
-        <option value="Basketball Court">Basketball Court</option>
-        <option value="Pickleball Court">Pickleball Court</option>
-        <option value="Football Court">Football Court</option>
-        <option value="Volleyball Court">Volleyball Court</option>
-      </select>
-      <select id="sortFilter">
-        <option value="newest">Sort: Newest First</option>
-        <option value="oldest">Sort: Oldest First</option>
-      </select>
-      <button id="applyFilters">Search</button>
+      <section class="filter-bar">
+        <input type="text" id="searchInput" placeholder="Search item name or keyword..." />
+        <select id="typeFilter">
+          <option value="">All Types (Lost &amp; Found)</option>
+          <option value="lost">Lost Items</option>
+          <option value="found">Found Items</option>
+        </select>
+        <select id="categoryFilter">
+          <option value="">All Categories</option>
+          <option value="Electronics">Electronics</option>
+          <option value="ID & Cards">ID &amp; Cards</option>
+          <option value="Books & Notes">Books &amp; Notes</option>
+          <option value="Accessories">Accessories</option>
+          <option value="Keys">Keys</option>
+        </select>
+        <select id="locationFilter">
+          <option value="">All Campus Locations</option>
+          <option value="AB1 - Moot Court">AB1 - Moot Court</option>
+          <option value="AB1 - Computer Science Lab">AB1 - Computer Science Lab</option>
+          <option value="AB1 - AI Lab">AB1 - AI Lab</option>
+          <option value="AB1 - 101">AB1 - 101</option>
+          <option value="AB1 - 102">AB1 - 102</option>
+          <option value="AB1 - 103">AB1 - 103</option>
+          <option value="AB1 - 104">AB1 - 104</option>
+          <option value="AB1 - Backside Canteen">AB1 - Backside Canteen</option>
+          <option value="AB1 - Library">AB1 - Library</option>
+          <option value="AB2 - Downstairs Canteen">AB2 - Downstairs Canteen</option>
+          <option value="AB2 - 101">AB2 - 101</option>
+          <option value="AB2 - 201">AB2 - 201</option>
+          <option value="AB2 - 202">AB2 - 202</option>
+          <option value="AB2 - 203">AB2 - 203</option>
+          <option value="AB2 - 204">AB2 - 204</option>
+          <option value="AB2 - 205">AB2 - 205</option>
+          <option value="AB2 - 206">AB2 - 206</option>
+          <option value="AB2 - 207">AB2 - 207</option>
+          <option value="AB2 - Library">AB2 - Library</option>
+          <option value="Badminton Court">Badminton Court</option>
+          <option value="Basketball Court">Basketball Court</option>
+          <option value="Pickleball Court">Pickleball Court</option>
+          <option value="Football Court">Football Court</option>
+          <option value="Volleyball Court">Volleyball Court</option>
+        </select>
+        <select id="sortFilter">
+          <option value="newest">Sort: Newest First</option>
+          <option value="oldest">Sort: Oldest First</option>
+        </select>
+        <button id="applyFilters">Search</button>
+      </section>
+    </aside>
+
+    <!-- Right Item Cards Grid -->
+    <section class="browse-main">
+      <div id="itemsGrid" class="grid"></div>
     </section>
-
-    <section id="itemsGrid" class="grid"></section>
   </main>
 
   <!-- Claim Modal -->
@@ -89,16 +99,16 @@
   <script type="module" src="js/main.js"></script>
 
   <footer class="campus-footer">
-  <div class="footer-content">
-    <div>
-      <h4>Campus Lost &amp; Found Helpdesk</h4>
-      <p>Student Affairs &amp; Reception, Ground Floor, Academic Block (AB2)</p>
+    <div class="footer-content">
+      <div>
+        <h4>Campus Lost &amp; Found Helpdesk</h4>
+        <p>Student Affairs &amp; Reception, Ground Floor, Academic Block (AB2)</p>
+      </div>
+      <div>
+        <p><strong>Email:</strong> ssrikarpadmaraju@gmail.com</p>
+        <p><strong>Phone:</strong> +91 8341266149 (Mon–Sat, 9:00 AM – 6:00 PM)</p>
+      </div>
     </div>
-    <div>
-      <p><strong>Email:</strong> ssrikarpadmaraju@gmail.com</p>
-      <p><strong>Phone:</strong> +91 8341266149 (Mon–Sat, 9:00 AM – 6:00 PM)</p>
-    </div>
-  </div>
-</footer>
+  </footer>
 </body>
 </html>

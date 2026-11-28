@@ -532,3 +532,109 @@ body.page-home .campus-footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* Browse Page: Left Vertical Dark-Glass Sidebar + Right Items Grid */
+body.page-browse .container {
+  max-width: 1360px;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Left Vertical Dark-Glass Sidebar */
+body.page-browse .browse-sidebar {
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 18px;
+  padding: 1.4rem 1.25rem;
+  color: #f8fafc;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.24);
+  position: sticky;
+  top: 82px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+body.page-browse .browse-sidebar h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  margin: 0;
+}
+
+body.page-browse .browse-sidebar p {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  line-height: 1.45;
+  margin: 0 0 0.25rem;
+}
+
+/* Stack Filter Controls Vertically Inside the Sidebar */
+body.page-browse .browse-sidebar .filter-bar {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+body.page-browse .browse-sidebar input,
+body.page-browse .browse-sidebar select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+body.page-browse .browse-sidebar input::placeholder {
+  color: #cbd5e1;
+}
+
+body.page-browse .browse-sidebar select option {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+body.page-browse .browse-sidebar input:focus,
+body.page-browse .browse-sidebar select:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #60a5fa;
+}
+
+body.page-browse .browse-sidebar button {
+  width: 100%;
+  padding: 0.72rem;
+  border-radius: 10px;
+  background: var(--secondary);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+body.page-browse .browse-sidebar button:hover {
+  background: #3b82f6;
+}
+
+/* Right Side Cards Grid */
+body.page-browse .browse-main {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  body.page-browse .container {
+    grid-template-columns: 1fr;
+  }
+  body.page-browse .browse-sidebar {
+    position: static;
+  }
+}
