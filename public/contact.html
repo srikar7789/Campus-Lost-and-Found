@@ -11,57 +11,32 @@
 
   <header class="navbar">
     <div class="nav-brand">Sai University Lost &amp; Found</div>
-    <nav class="nav-links">
-      <a href="index.html" class="nav-btn">Home</a>
-      <a href="browse.html" class="nav-btn">Browse Items</a>
-      <a href="contact.html" class="nav-btn active">Contact</a>
-      <a href="login.html" class="nav-btn primary">Login / Register</a>
-    </nav>
+    <nav>
+  <a href="index.html" class="brand">Sai University Lost &amp; Found</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="browse.html">Browse Items</a>
+    <a href="contact.html" class="active">Contact</a>
+    <a href="login.html">Login / Register</a>
+  </div>
+</nav>
   </header>
 
-  <main class="contact-container">
-    <section class="contact-card">
-      <h2>Campus Helpdesk</h2>
-      <p class="contact-subtitle">
-        Need help claiming a verified item or reporting an urgent loss on campus? Reach out to our Student Affairs &amp; Security desk.
-      </p>
-
-      <div class="info-block">
-        <h4>Lost &amp; Found Office</h4>
-        <p>Ground Floor, Academic Block (AB2)</p>
-        <p>Sai University Campus</p>
-      </div>
-
-      <div class="info-block">
-        <h4>Phone &amp; Emergency Desk</h4>
-        <p><strong>Helpdesk:</strong> +91 8341266149</p>
-        <p><strong>Campus Security:</strong> +91 834166149</p>
-      </div>
-
-      <div class="info-block">
-        <h4>Official Email</h4>
-        <p>ssrikarpadmaraju@gmail.com</p>
-        <p>saiuniversity@gmail.com</p>
-      </div>
-
-      <div class="info-block">
-        <h4>Desk Hours</h4>
-        <p>Monday – Saturday: 9:00 AM – 6:00 PM</p>
-        <p>Sunday: Campus Main Gate Security Only</p>
-      </div>
-    </section>
-
+  <main class="contact-wrapper">
+    <!-- Top: Compact Message Form Fitting the Window -->
     <section class="form-card">
       <h2>Send Us a Message</h2>
       <form id="contactForm">
-        <div class="form-group">
-          <label for="fullName">Full Name</label>
-          <input type="text" id="fullName" placeholder="Enter your name" required />
-        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your name" required />
+          </div>
 
-        <div class="form-group">
-          <label for="campusEmail">University Email / Roll Number</label>
-          <input type="text" id="campusEmail" placeholder="e.g., name@campus.edu.in or Roll No." required />
+          <div class="form-group">
+            <label for="campusEmail">University Email / Roll Number</label>
+            <input type="text" id="campusEmail" placeholder="e.g., name@campus.edu.in or Roll No." required />
+          </div>
         </div>
 
         <div class="form-group">
@@ -82,6 +57,40 @@
         <button type="submit" class="btn-submit">Send Message</button>
         <div id="formStatus" class="status-msg"></div>
       </form>
+    </section>
+
+    <!-- Bottom: Campus Helpdesk Bar -->
+    <section class="helpdesk-footer">
+      <div class="helpdesk-header">
+        <h3>Campus Helpdesk</h3>
+        <span>Student Affairs &amp; Security Desk — Sai University</span>
+      </div>
+
+      <div class="helpdesk-grid">
+        <div class="info-block">
+          <h4>Lost &amp; Found Office</h4>
+          <p>Ground Floor, Academic Block (AB2)</p>
+          <p>Sai University Campus</p>
+        </div>
+
+        <div class="info-block">
+          <h4>Phone &amp; Emergency</h4>
+          <p><strong>Helpdesk:</strong> +91 8341266149</p>
+          <p><strong>Security:</strong> +91 834166149</p>
+        </div>
+
+        <div class="info-block">
+          <h4>Official Email</h4>
+          <p>ssrikarpadmaraju@gmail.com</p>
+          <p>saiuniversity@gmail.com</p>
+        </div>
+
+        <div class="info-block">
+          <h4>Desk Hours</h4>
+          <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+          <p>Sun: Main Gate Security Only</p>
+        </div>
+      </div>
     </section>
   </main>
 
