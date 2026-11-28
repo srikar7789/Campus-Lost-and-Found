@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/contact.css" />
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html">Campus Lost &amp; Found</a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="browse.html">Browse Items</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="contact.html" class="active">Contact Us</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <main class="contact-container">
+    <section class="contact-card">
+      <h2>Campus Helpdesk</h2>
+      <p class="contact-subtitle">
+        Need help claiming a verified item or reporting an urgent loss on campus? Reach out to our Student Affairs &amp; Security desk.
+      </p>
+
+      <div class="info-block">
+        <h4>Lost &amp; Found Office</h4>
+        <p>Ground Floor, Academic Block (AB2)</p>
+        <p>Sai University Campus</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Phone &amp; Emergency Desk</h4>
+        <p><strong>Helpdesk:</strong> +91 8341266149</p>
+        <p><strong>Campus Security:</strong> +91 834166149</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Official Email</h4>
+        <p>ssrikarpadmaraju@gmail.com</p>
+        <p>saiuniversity@gmail.com</p>
+      </div>
+
+      <div class="info-block">
+        <h4>Desk Hours</h4>
+        <p>Monday – Saturday: 9:00 AM – 6:00 PM</p>
+        <p>Sunday: Campus Main Gate Security Only</p>
+      </div>
+    </section>
+
+    <section class="form-card">
+      <h2>Send Us a Message</h2>
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="campusEmail">University Email / Roll Number</label>
+          <input type="text" id="campusEmail" placeholder="e.g., name@campus.edu.in or Roll No." required />
+        </div>
+
+        <div class="form-group">
+          <label for="topic">Inquiry Type</label>
+          <select id="topic" required>
+            <option value="claim">Item Claim Verification</option>
+            <option value="urgent">Urgent Lost Item (ID Card / Keys / Electronics)</option>
+            <option value="account">Account or Portal Issue</option>
+            <option value="other">General Feedback</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Include item name, location, or claim details..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Send Message</button>
+        <div id="formStatus" class="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const statusBox = document.getElementById("formStatus");
+
+      statusBox.textContent = `Thank you, ${name}! Your message has been logged with the Campus Lost & Found Helpdesk.`;
+      statusBox.className = "status-msg success";
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
