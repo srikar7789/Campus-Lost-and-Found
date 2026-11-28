@@ -12,7 +12,7 @@ const itemSchema = new mongoose.Schema({
   postedBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
   contactInfo: {
   type: String,
-  required: true,
+  default: "lostandfound@campus.edu.in",
   trim: true
 }
 }, { timestamps: true });
