@@ -33,10 +33,11 @@ export function updateNavbar() {
       window.location.href = 'login.html';
     });
   } else {
-    navLinks.innerHTML = `
-      <a href="index.html" class="${isHome ? 'active' : ''}">Home</a>
-      <a href="browse.html" class="${isBrowse ? 'active' : ''}">Browse Items</a>
-      <a href="login.html" class="${isLogin ? 'active' : ''}">Login / Register</a>
-    `;
+   navLinks.innerHTML = `
+    <a href="index.html" class="${isHome ? 'active' : ''}">Home</a>
+    <a href="browse.html" class="${isBrowse ? 'active' : ''}">Browse Items</a>
+    <a href="contact.html" class="${path.endsWith('contact.html') ? 'active' : ''}">Contact</a>
+    <a href="login.html" class="${isLogin ? 'active' : ''}">Login / Register</a>
+  `;
   }
 }
