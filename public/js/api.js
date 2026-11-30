@@ -19,10 +19,11 @@ export function updateNavbar() {
   const isDash = path.endsWith('dashboard.html');
   const isLogin = path.endsWith('login.html');
 
-  if (user) {
+ if (user) {
     navLinks.innerHTML = `
       <a href="index.html" class="${isHome ? 'active' : ''}">Home</a>
       <a href="browse.html" class="${isBrowse ? 'active' : ''}">Browse Items</a>
+      <a href="contact.html" class="${path.endsWith('contact.html') ? 'active' : ''}">Contact</a>
       <a href="dashboard.html" class="${isDash ? 'active' : ''}">My Dashboard (${user.name})</a>
       <button id="logoutBtn" class="logout-btn">Logout</button>
     `;

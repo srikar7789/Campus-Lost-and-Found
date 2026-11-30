@@ -10,7 +10,7 @@
 
   <nav>
     <a href="index.html" class="brand">Sai University Lost &amp; Found</a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="index.html">Home</a>
       <a href="browse.html">Browse Items</a>
       <a href="contact.html" class="active">Contact</a>
@@ -101,6 +101,16 @@
       this.reset();
     });
   </script>
+
+  <script type="module">
+  import { updateNavbar } from './js/api.js';
+  updateNavbar();
+</script>
+
+<footer style="text-align: center;">
+  <p style="font-size: 0.85rem; color: #94a3b8; margin: 0;">Made by Srikar padmaraju</p>
+</footer>
+  
 
 </body>
 </html>
